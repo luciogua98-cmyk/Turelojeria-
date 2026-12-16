@@ -10,6 +10,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:Arial,Helvetica,sans-serif;color:#171717;background:#fff}
+:root{--gold:#c49a45;--dark:#111;--light-gold:#e5c477}
 
 /* ENCABEZADO */
 header{
@@ -28,10 +29,20 @@ header{
     width:100%;
 }
 .logo{
-    font-size:27px;
+    font-family:Georgia,serif;
+    font-size:29px;
     font-weight:bold;
     letter-spacing:2px;
     white-space:nowrap;
+    position:relative;
+}
+.logo:before{
+    content:"♛";
+    display:block;
+    text-align:center;
+    font-size:25px;
+    line-height:22px;
+    color:var(--gold);
 }
 .search-box{
     display:flex;
@@ -48,7 +59,7 @@ header{
     outline:none;
     background:#fafafa;
 }
-.search-box input:focus{border-color:#171717}
+.search-box input:focus{border-color:var(--gold)}
 .search-icon{
     position:absolute;
     right:0;
@@ -56,7 +67,8 @@ header{
     height:52px;
     width:48px;
     border:0;
-    background:transparent;
+    background:#111;
+    color:white;
     font-size:24px;
     cursor:pointer;
 }
@@ -81,7 +93,7 @@ nav a,.dropbtn{
     cursor:pointer;
     font-family:inherit;
 }
-nav a:hover,.dropbtn:hover{color:#888}
+nav a:hover,.dropbtn:hover{color:var(--gold)}
 .dropdown{position:relative;padding:15px 0}
 .dropdown-content{
     display:none;
@@ -90,7 +102,7 @@ nav a:hover,.dropbtn:hover{color:#888}
     left:-15px;
     min-width:160px;
     background:white;
-    box-shadow:0 8px 25px rgba(0,0,0,.12);
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
     padding:8px 0;
 }
 .dropdown-content a{
@@ -98,55 +110,146 @@ nav a:hover,.dropbtn:hover{color:#888}
     padding:13px 18px;
     font-size:12px;
 }
+.dropdown-content a:hover{
+    background:#f8f4eb;
+    color:#9c742b;
+}
 .dropdown:hover .dropdown-content,
 .dropdown:focus-within .dropdown-content{display:block}
 
 /* PORTADA PRINCIPAL */
 .hero{
     width:100%;
-    min-height:590px;
+    min-height:510px;
     background:
-    linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.10)),
-    url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=2000&q=90");
+    linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 48%,rgba(0,0,0,.08) 100%),
+    url("https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=2000&q=90");
     background-size:cover;
     background-position:center 48%;
     display:flex;
     align-items:center;
-    padding:70px 10%;
+    padding:70px 8%;
     color:white;
 }
-.hero-content{max-width:620px}
-.hero h1{
-    font-size:60px;
-    line-height:1.1;
-    letter-spacing:3px;
-    margin-bottom:24px;
+.hero-content{max-width:680px}
+.hero-kicker{
+    color:var(--light-gold);
+    font-size:13px;
+    letter-spacing:5px;
+    margin-bottom:18px;
+    font-weight:bold;
 }
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:62px;
+    line-height:1.05;
+    letter-spacing:1px;
+    margin-bottom:22px;
+    text-transform:uppercase;
+}
+.hero h1 span{color:var(--light-gold)}
 .hero p{
     font-size:17px;
     line-height:1.8;
-    margin-bottom:35px;
-    max-width:480px;
+    margin-bottom:30px;
+    max-width:530px;
     color:#eee;
 }
 .hero a{
     display:inline-block;
-    padding:17px 34px;
-    background:white;
-    color:black;
+    padding:16px 32px;
+    border:2px solid var(--gold);
+    background:var(--gold);
+    color:#111;
     text-decoration:none;
     font-size:12px;
     font-weight:bold;
     letter-spacing:1.5px;
     transition:.3s;
 }
-.hero a:hover{background:#ccc}
+.hero a:hover{
+    background:transparent;
+    color:white;
+}
+
+/* CATEGORÍAS VISUALES */
+.category-showcase{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    padding:18px 6%;
+}
+.category-card{
+    min-height:225px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    padding:28px;
+    color:white;
+    background-size:cover;
+    background-position:center;
+    text-decoration:none;
+}
+.category-card:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.12));
+    transition:.3s;
+}
+.category-card:hover:before{
+    background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.28));
+}
+.category-card-content{position:relative;z-index:1}
+.category-card h2{
+    font-family:Georgia,serif;
+    font-size:29px;
+    margin-bottom:10px;
+}
+.category-card p{
+    font-size:14px;
+    line-height:1.5;
+    margin-bottom:20px;
+    max-width:180px;
+}
+.category-card span{
+    display:inline-block;
+    border:1px solid var(--light-gold);
+    padding:10px 15px;
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1px;
+    color:white;
+}
+.category-watches{
+    background-image:url("https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=85");
+}
+.category-bags{
+    background-image:url("https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85");
+}
+.category-perfumes{
+    background-image:url("https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=85");
+}
 
 /* SECCIONES */
 section{padding:75px 7%}
 .section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:29px;letter-spacing:3px;margin-bottom:12px}
+.section-title h2{
+    font-family:Georgia,serif;
+    font-size:29px;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
 .section-title p{color:#777;font-size:14px}
+.section-title:after{
+    content:"";
+    display:block;
+    width:65px;
+    height:2px;
+    background:var(--gold);
+    margin:18px auto 0;
+}
 .category-links{
     display:flex;
     justify-content:center;
@@ -160,12 +263,13 @@ section{padding:75px 7%}
     border:1px solid #ddd;
     cursor:pointer;
     font-size:12px;
+    transition:.3s;
 }
 .category-links button.active,
 .category-links button:hover{
-    background:#171717;
-    color:white;
-    border-color:#171717;
+    background:#111;
+    color:var(--light-gold);
+    border-color:var(--gold);
 }
 
 /* PRODUCTOS */
@@ -182,7 +286,8 @@ section{padding:75px 7%}
 }
 .product:hover{
     transform:translateY(-5px);
-    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    box-shadow:0 10px 25px rgba(0,0,0,.09);
+    border-color:#d7bd83;
 }
 .product-image{
     height:270px;
@@ -190,13 +295,19 @@ section{padding:75px 7%}
     overflow:hidden;
     background:#f5f5f5;
 }
-.product-image img{width:100%;height:100%;object-fit:cover}
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.4s;
+}
+.product:hover .product-image img{transform:scale(1.04)}
 .product-tag{
     position:absolute;
     top:15px;
     left:15px;
-    background:#171717;
-    color:white;
+    background:#111;
+    color:var(--light-gold);
     padding:7px 11px;
     font-size:10px;
     letter-spacing:1px;
@@ -204,15 +315,26 @@ section{padding:75px 7%}
 .product-info{padding:20px 18px 0;text-align:center}
 .product-info h3{font-size:16px;margin-bottom:10px}
 .product-info p{color:#777;font-size:12px;margin-bottom:12px}
-.price{font-size:18px;font-weight:bold;margin-bottom:15px}
+.price{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:15px;
+    color:#9c742b;
+}
 .details-btn{
     padding:11px 20px;
-    background:#171717;
+    background:#111;
     color:white;
-    border:0;
+    border:1px solid #111;
     cursor:pointer;
     font-size:11px;
     letter-spacing:1px;
+    transition:.3s;
+}
+.details-btn:hover{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:#111;
 }
 .empty{
     text-align:center;
@@ -224,7 +346,10 @@ section{padding:75px 7%}
 }
 
 /* MARCAS */
-.brands{background:#f7f7f7;text-align:center}
+.brands{
+    background:#f8f8f8;
+    text-align:center;
+}
 .brand-list{
     display:flex;
     justify-content:center;
@@ -232,24 +357,41 @@ section{padding:75px 7%}
     flex-wrap:wrap;
     margin-top:35px;
 }
-.brand-list span{font-size:19px;font-weight:bold;letter-spacing:2px}
+.brand-list span{
+    font-family:Georgia,serif;
+    font-size:21px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
 
 /* NOSOTROS */
 .about{text-align:center;max-width:850px;margin:auto}
 .about p{color:#666;line-height:1.9;font-size:15px}
 
 /* CONTACTO */
-.contact{background:#171717;color:white;text-align:center}
+.contact{
+    background:#111;
+    color:white;
+    text-align:center;
+    border-top:3px solid var(--gold);
+}
+.contact .section-title p{color:#ccc}
 .contact p{color:#ccc;margin-top:15px}
-.contact a{color:white}
-footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12px}
+.contact a{color:var(--light-gold)}
+footer{
+    background:#080808;
+    color:#aaa;
+    text-align:center;
+    padding:25px;
+    font-size:12px;
+}
 
 /* VENTANA DE DETALLES */
 .modal{
     display:none;
     position:fixed;
     inset:0;
-    background:rgba(0,0,0,.75);
+    background:rgba(0,0,0,.8);
     z-index:2000;
     justify-content:center;
     align-items:center;
@@ -262,6 +404,7 @@ footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12
     padding:30px;
     position:relative;
     text-align:center;
+    border-top:4px solid var(--gold);
 }
 .modal-content img{
     width:100%;
@@ -299,12 +442,17 @@ footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12
     }
     nav a,.dropbtn{font-size:11px}
     .hero{
-        min-height:460px;
+        min-height:440px;
         padding:55px 7%;
-        background-position:center;
+        background-position:60% center;
     }
-    .hero h1{font-size:40px}
+    .hero h1{font-size:43px}
     .hero p{font-size:15px}
+    .category-showcase{
+        grid-template-columns:1fr;
+        padding:15px 5%;
+    }
+    .category-card{min-height:190px}
     .products{grid-template-columns:repeat(2,1fr);gap:15px}
     .product-image{height:200px}
     section{padding:55px 5%}
@@ -315,6 +463,9 @@ footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12
     .brand-list{gap:25px}
     nav{gap:14px}
     .hero h1{font-size:34px}
+    .hero{min-height:400px}
+    .hero-kicker{font-size:11px}
+    .category-card h2{font-size:25px}
 }
 </style>
 </head>
@@ -361,10 +512,40 @@ footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12
 <!-- PORTADA -->
 <div class="hero" id="inicio">
     <div class="hero-content">
-        <h1>EL ESTILO ESTÁ EN LOS DETALLES</h1>
+        <div class="hero-kicker">TU RELOJERÍA</div>
+        <h1>EL ESTILO ESTÁ <span>EN LOS DETALLES</span></h1>
         <p>Descubre una selección de relojes, bolsos y fragancias para quienes buscan elegancia, personalidad y distinción.</p>
-        <a href="#relojes">EXPLORAR CATÁLOGO</a>
+        <a href="#relojes">EXPLORAR CATÁLOGO →</a>
     </div>
+</div>
+
+<!-- CATEGORÍAS VISUALES -->
+<div class="category-showcase">
+
+    <a href="#relojes" class="category-card category-watches">
+        <div class="category-card-content">
+            <h2>RELOJES</h2>
+            <p>Precisión y elegancia en cada momento.</p>
+            <span>VER COLECCIÓN →</span>
+        </div>
+    </a>
+
+    <a href="#bolsos" class="category-card category-bags">
+        <div class="category-card-content">
+            <h2>BOLSOS</h2>
+            <p>Complementa tu estilo con distinción.</p>
+            <span>VER COLECCIÓN →</span>
+        </div>
+    </a>
+
+    <a href="#perfumes" class="category-card category-perfumes">
+        <div class="category-card-content">
+            <h2>PERFUMES</h2>
+            <p>Fragancias que dejan huella.</p>
+            <span>VER COLECCIÓN →</span>
+        </div>
+    </a>
+
 </div>
 
 <!-- RELOJES -->
