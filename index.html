@@ -5,66 +5,454 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TU RELOJERÍA | Relojes exclusivos</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
 html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;background:#fff;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:900;letter-spacing:3px}
-nav{display:flex;gap:30px}
-nav a{color:#222;text-decoration:none;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#fff;
+  color:#111;
+}
+
+/* ENCABEZADO */
+header{
+  height:76px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #eee;
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+nav{
+  display:flex;
+  gap:30px;
+}
+
+nav a{
+  color:#222;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
 nav a:hover{color:#999}
-.hero{min-height:540px;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85') center 48%/cover;display:flex;align-items:center;padding:70px 10%;color:white}
+
+/* PORTADA */
+.hero{
+  min-height:540px;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.15)),
+  url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85')
+  center 48%/cover;
+  display:flex;
+  align-items:center;
+  padding:70px 10%;
+  color:white;
+}
+
 .hero-content{max-width:550px}
-.eyebrow{font-size:11px;letter-spacing:4px;margin-bottom:22px;color:#ddd}
-.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:2px;margin-bottom:22px}
-.hero p{font-size:15px;line-height:1.8;color:#ddd;margin-bottom:32px}
-.btn{display:inline-block;padding:16px 28px;background:#fff;color:#111;text-decoration:none;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;border:1px solid white;cursor:pointer}
-.btn:hover{background:transparent;color:white}
+
+.eyebrow{
+  font-size:11px;
+  letter-spacing:4px;
+  margin-bottom:22px;
+  color:#ddd;
+}
+
+.hero h1{
+  font-size:clamp(42px,6vw,76px);
+  line-height:1.04;
+  letter-spacing:2px;
+  margin-bottom:22px;
+}
+
+.hero p{
+  font-size:15px;
+  line-height:1.8;
+  color:#ddd;
+  margin-bottom:32px;
+}
+
+.btn{
+  display:inline-block;
+  padding:16px 28px;
+  background:#fff;
+  color:#111;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  border:1px solid white;
+  cursor:pointer;
+}
+
+.btn:hover{
+  background:transparent;
+  color:white;
+}
+
+/* SECCIONES */
 .section{padding:85px 8%}
-.section-heading{text-align:center;margin-bottom:42px}
-.section-heading small{letter-spacing:4px;color:#888;font-size:10px}
-.section-heading h2{font-size:32px;letter-spacing:2px;margin-top:13px}
-.section-heading p{color:#777;font-size:13px;margin-top:12px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px;flex-wrap:wrap}
-#search{padding:13px 15px;border:1px solid #ddd;min-width:230px;font-size:13px;outline:none}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter{padding:11px 16px;background:#fff;border:1px solid #ddd;font-size:11px;letter-spacing:1px;cursor:pointer}
-.filter.active,.filter:hover{background:#111;color:white;border-color:#111}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.product{border:1px solid #eee;background:#fff;transition:.25s}
-.product:hover{transform:translateY(-5px);box-shadow:0 12px 30px #00000010}
-.product img{width:100%;height:270px;object-fit:cover;background:#f5f5f5}
-.product-info{padding:22px}
-.brand{font-size:10px;letter-spacing:3px;color:#888}
-.product h3{font-size:16px;margin:10px 0}
-.price{font-size:19px;font-weight:bold;margin:14px 0}
-.details{width:100%;padding:13px;background:#111;color:#fff;border:0;cursor:pointer;font-size:11px;letter-spacing:2px}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:42px;
+}
+
+.section-heading small{
+  letter-spacing:4px;
+  color:#888;
+  font-size:10px;
+}
+
+.section-heading h2{
+  font-size:32px;
+  letter-spacing:2px;
+  margin-top:13px;
+}
+
+.section-heading p{
+  color:#777;
+  font-size:13px;
+  margin-top:12px;
+}
+
+/* BUSCADOR Y FILTROS */
+.toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+}
+
+#search{
+  padding:13px 15px;
+  border:1px solid #ddd;
+  min-width:230px;
+  font-size:13px;
+  outline:none;
+}
+
+#search:focus{border-color:#111}
+
+.filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.filter{
+  padding:11px 16px;
+  background:#fff;
+  border:1px solid #ddd;
+  font-size:11px;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.filter.active,.filter:hover{
+  background:#111;
+  color:white;
+  border-color:#111;
+}
+
+/* CATÁLOGO */
+.products{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+
+.product{
+  border:1px solid #eaeaea;
+  background:#fff;
+  transition:.3s;
+  overflow:hidden;
+}
+
+.product:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 35px #00000012;
+}
+
+/* IMAGEN DEL RELOJ */
+.product-image{
+  position:relative;
+  height:300px;
+  overflow:hidden;
+  background:#f7f7f7;
+}
+
+.product img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s;
+}
+
+.product:hover img{
+  transform:scale(1.04);
+}
+
+/* ETIQUETAS */
+.product-tag{
+  position:absolute;
+  top:15px;
+  left:15px;
+  background:#111;
+  color:white;
+  padding:7px 12px;
+  font-size:9px;
+  letter-spacing:2px;
+  z-index:1;
+}
+
+/* INFORMACIÓN DEL PRODUCTO */
+.product-info{padding:24px}
+
+.brand{
+  font-size:10px;
+  letter-spacing:3px;
+  color:#888;
+}
+
+.product h3{
+  font-size:19px;
+  margin:12px 0 5px;
+}
+
+.product-reference{
+  font-size:10px;
+  color:#999;
+  letter-spacing:1px;
+}
+
+.price{
+  font-size:21px;
+  font-weight:bold;
+  margin:18px 0;
+}
+
+.details{
+  width:100%;
+  padding:14px;
+  background:#111;
+  color:#fff;
+  border:0;
+  cursor:pointer;
+  font-size:10px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
 .details:hover{background:#444}
-.empty{grid-column:1/-1;text-align:center;padding:35px;color:#777}
-.brands{background:#f7f7f7;text-align:center;padding:55px 8%}
-.brand-list{display:flex;justify-content:center;gap:65px;flex-wrap:wrap;margin-top:30px;font-size:19px;font-weight:bold;letter-spacing:2px;color:#555}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.about img{width:100%;height:350px;object-fit:cover}
-.about h2{font-size:32px;margin-bottom:20px;letter-spacing:1px}
-.about p{color:#666;line-height:1.9;font-size:14px;margin-bottom:20px}
-.contact{background:#111;color:white;text-align:center;padding:75px 20px}
-.contact h2{font-size:32px;letter-spacing:2px;margin-bottom:15px}
-.contact p{color:#bbb;margin-bottom:28px;line-height:1.7}
-.contact .btn{background:white;color:#111}
-footer{background:#080808;color:#888;text-align:center;padding:25px;font-size:11px;letter-spacing:1px}
-#modal{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:20px}
-.modal-box{background:#fff;max-width:650px;width:100%;padding:25px;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
-.modal-box img{width:100%;height:260px;object-fit:cover}
+
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:35px;
+  color:#777;
+}
+
+/* MARCAS */
+.brands{
+  background:#f7f7f7;
+  text-align:center;
+  padding:55px 8%;
+}
+
+.brand-list{
+  display:flex;
+  justify-content:center;
+  gap:65px;
+  flex-wrap:wrap;
+  margin-top:30px;
+  font-size:19px;
+  font-weight:bold;
+  letter-spacing:2px;
+  color:#555;
+}
+
+/* NUESTRA ESENCIA */
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:center;
+}
+
+.about img{
+  width:100%;
+  height:350px;
+  object-fit:cover;
+}
+
+.about h2{
+  font-size:32px;
+  margin-bottom:20px;
+  letter-spacing:1px;
+}
+
+.about p{
+  color:#666;
+  line-height:1.9;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+/* CONTACTO */
+.contact{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:75px 20px;
+}
+
+.contact h2{
+  font-size:32px;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.contact p{
+  color:#bbb;
+  margin-bottom:28px;
+  line-height:1.7;
+}
+
+.contact .btn{
+  background:white;
+  color:#111;
+}
+
+/* PIE DE PÁGINA */
+footer{
+  background:#080808;
+  color:#888;
+  text-align:center;
+  padding:25px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+/* VENTANA DE DETALLES */
+#modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:30;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal-box{
+  background:#fff;
+  max-width:650px;
+  width:100%;
+  padding:25px;
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+
+.modal-box img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+}
+
 .modal-box h2{margin:12px 0}
-.modal-box p{color:#666;font-size:13px;line-height:1.7}
-.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:28px;cursor:pointer}
-@media(max-width:800px){nav{gap:12px}nav a{font-size:10px}.products{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}}
-@media(max-width:550px){header{height:auto;padding:18px 5%;flex-direction:column;gap:16px}nav{gap:15px;flex-wrap:wrap;justify-content:center}.hero{min-height:470px;padding:45px 7%}.products{grid-template-columns:1fr}.product img{height:290px}.section{padding:60px 6%}.modal-box{grid-template-columns:1fr}.modal-box img{height:190px}.brand-list{gap:25px}}
+
+.modal-box p{
+  color:#666;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  border:0;
+  background:none;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* TABLET */
+@media(max-width:800px){
+  nav{gap:12px}
+  nav a{font-size:10px}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr}
+}
+
+/* CELULARES */
+@media(max-width:550px){
+  header{
+    height:auto;
+    padding:18px 5%;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  nav{
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero{
+    min-height:470px;
+    padding:45px 7%;
+  }
+
+  .products{grid-template-columns:1fr}
+
+  .product-image{height:290px}
+
+  .section{padding:60px 6%}
+
+  .modal-box{grid-template-columns:1fr}
+
+  .modal-box img{height:190px}
+
+  .brand-list{gap:25px}
+}
 </style>
 </head>
+
 <body>
 
+<!-- ENCABEZADO -->
 <header>
   <div class="logo">TU RELOJERÍA.</div>
   <nav>
@@ -75,6 +463,7 @@ footer{background:#080808;color:#888;text-align:center;padding:25px;font-size:11
   </nav>
 </header>
 
+<!-- PORTADA -->
 <section class="hero" id="inicio">
   <div class="hero-content">
     <div class="eyebrow">ELEGANCIA EN CADA SEGUNDO</div>
@@ -84,7 +473,9 @@ footer{background:#080808;color:#888;text-align:center;padding:25px;font-size:11
   </div>
 </section>
 
+<!-- CATÁLOGO -->
 <section class="section" id="catalogo">
+
   <div class="section-heading">
     <small>SELECCIÓN EXCLUSIVA</small>
     <h2>NUESTROS RELOJES</h2>
@@ -92,82 +483,162 @@ footer{background:#080808;color:#888;text-align:center;padding:25px;font-size:11
   </div>
 
   <div class="toolbar">
-    <input id="search" type="search" placeholder="Buscar reloj o marca..." oninput="filterProducts()">
+    <input id="search" type="search"
+    placeholder="Buscar reloj o marca..."
+    oninput="filterProducts()">
+
     <div class="filters">
-      <button class="filter active" onclick="setFilter('Todos',this)">TODOS</button>
-      <button class="filter" onclick="setFilter('Hombre',this)">HOMBRE</button>
-      <button class="filter" onclick="setFilter('Mujer',this)">MUJER</button>
-      <button class="filter" onclick="setFilter('Unisex',this)">UNISEX</button>
+      <button class="filter active"
+      onclick="setFilter('Todos',this)">TODOS</button>
+
+      <button class="filter"
+      onclick="setFilter('Hombre',this)">HOMBRE</button>
+
+      <button class="filter"
+      onclick="setFilter('Mujer',this)">MUJER</button>
+
+      <button class="filter"
+      onclick="setFilter('Unisex',this)">UNISEX</button>
     </div>
   </div>
 
   <div class="products" id="products">
-    <article class="product" data-category="Hombre" data-name="reloj clásico negro">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85" alt="Reloj clásico">
+
+    <!-- RELOJ 1 -->
+    <article class="product"
+    data-category="Hombre"
+    data-name="reloj clásico negro classic black">
+
+      <div class="product-image">
+        <span class="product-tag">CLÁSICO</span>
+        <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85"
+        alt="Reloj Classic Black">
+      </div>
+
       <div class="product-info">
         <div class="brand">COLECCIÓN CLÁSICA</div>
         <h3>Classic Black</h3>
+        <p class="product-reference">REF. TR-001</p>
         <div class="price">$120.00</div>
-        <button class="details" onclick="showDetails('Classic Black','$120.00','Reloj de estilo clásico y elegante. Imagen y producto de demostración.')">VER DETALLES</button>
+
+        <button class="details"
+        onclick="showDetails('Classic Black','$120.00','Reloj de estilo clásico y elegante. Imagen y producto de demostración.')">
+        VER DETALLES
+        </button>
       </div>
     </article>
 
-    <article class="product" data-category="Hombre" data-name="reloj deportivo plata">
-      <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85" alt="Reloj deportivo">
+    <!-- RELOJ 2 -->
+    <article class="product"
+    data-category="Hombre"
+    data-name="reloj deportivo plata sport silver">
+
+      <div class="product-image">
+        <span class="product-tag">SPORT</span>
+        <img
+        src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85"
+        alt="Reloj Sport Silver">
+      </div>
+
       <div class="product-info">
         <div class="brand">COLECCIÓN SPORT</div>
         <h3>Sport Silver</h3>
+        <p class="product-reference">REF. TR-002</p>
         <div class="price">$95.00</div>
-        <button class="details" onclick="showDetails('Sport Silver','$95.00','Reloj de inspiración deportiva. Imagen y producto de demostración.')">VER DETALLES</button>
+
+        <button class="details"
+        onclick="showDetails('Sport Silver','$95.00','Reloj de inspiración deportiva. Imagen y producto de demostración.')">
+        VER DETALLES
+        </button>
       </div>
     </article>
 
-    <article class="product" data-category="Unisex" data-name="reloj elegante premium">
-      <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=85" alt="Reloj elegante">
+    <!-- RELOJ 3 -->
+    <article class="product"
+    data-category="Unisex"
+    data-name="reloj elegante premium gold">
+
+      <div class="product-image">
+        <span class="product-tag">PREMIUM</span>
+        <img
+        src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=85"
+        alt="Reloj Premium Gold">
+      </div>
+
       <div class="product-info">
         <div class="brand">COLECCIÓN PREMIUM</div>
         <h3>Premium Gold</h3>
+        <p class="product-reference">REF. TR-003</p>
         <div class="price">$150.00</div>
-        <button class="details" onclick="showDetails('Premium Gold','$150.00','Reloj de inspiración premium. Imagen y producto de demostración.')">VER DETALLES</button>
+
+        <button class="details"
+        onclick="showDetails('Premium Gold','$150.00','Reloj de inspiración premium. Imagen y producto de demostración.')">
+        VER DETALLES
+        </button>
       </div>
     </article>
+
   </div>
 </section>
 
+<!-- MARCAS -->
 <section class="brands" id="marcas">
   <div class="section-heading">
-    <small>ESTILO Y PRESTIGIO</small>
+    <small>ESTILO Y PERSONALIDAD</small>
     <h2>MARCAS DESTACADAS</h2>
   </div>
+
   <div class="brand-list">
-    <span>CASIO</span><span>SEIKO</span><span>FOSSIL</span><span>INVICTA</span><span>ORIENT</span>
+    <span>CASIO</span>
+    <span>SEIKO</span>
+    <span>FOSSIL</span>
+    <span>INVICTA</span>
   </div>
 </section>
 
+<!-- NUESTRA ESENCIA -->
 <section class="section about">
-  <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=1000&q=85" alt="Reloj de lujo">
+  <img
+  src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?auto=format&fit=crop&w=1000&q=85"
+  alt="Reloj de lujo">
+
   <div>
     <div class="eyebrow">NUESTRA ESENCIA</div>
     <h2>EL DETALLE HACE LA DIFERENCIA.</h2>
+
     <p>En TU RELOJERÍA creemos que un reloj es mucho más que una forma de medir el tiempo. Es una expresión de personalidad, carácter y estilo.</p>
+
     <p>Explora nuestro catálogo y encuentra ese diseño que habla por ti.</p>
   </div>
 </section>
 
+<!-- CONTACTO -->
 <section class="contact" id="contacto">
   <h2>¿BUSCAS TU PRÓXIMO RELOJ?</h2>
-  <p>Estamos aquí para ayudarte a encontrar el modelo ideal.<br>Contáctanos para consultar disponibilidad y precios.</p>
-  <a class="btn" href="mailto:contacto@turelojeria.com">CONTACTAR</a>
+
+  <p>Estamos aquí para ayudarte a encontrar el modelo ideal.<br>
+  Contáctanos para consultar disponibilidad y precios.</p>
+
+  <a class="btn" href="mailto:contacto@turelojeria.com">
+  CONTACTAR
+  </a>
 </section>
 
+<!-- PIE DE PÁGINA -->
 <footer>
   © 2026 TU RELOJERÍA. TODOS LOS DERECHOS RESERVADOS.
 </footer>
 
+<!-- VENTANA DE DETALLES -->
 <div id="modal" onclick="if(event.target===this)closeModal()">
+
   <div class="modal-box">
+
     <button class="close" onclick="closeModal()">×</button>
+
     <img id="modalImg" src="" alt="Reloj">
+
     <div>
       <div class="brand">TU RELOJERÍA</div>
       <h2 id="modalName"></h2>
@@ -175,6 +646,7 @@ footer{background:#080808;color:#888;text-align:center;padding:25px;font-size:11
       <p id="modalDescription"></p>
       <p style="margin-top:15px">Producto e imagen de demostración.</p>
     </div>
+
   </div>
 </div>
 
@@ -183,28 +655,44 @@ let currentFilter='Todos';
 
 function setFilter(category,button){
   currentFilter=category;
-  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+
+  document.querySelectorAll('.filter').forEach(b=>{
+    b.classList.remove('active');
+  });
+
   button.classList.add('active');
   filterProducts();
 }
 
 function filterProducts(){
   const search=document.getElementById('search').value.toLowerCase();
+
   document.querySelectorAll('.product').forEach(product=>{
     const category=product.dataset.category;
     const name=product.dataset.name;
-    const matchesCategory=currentFilter==='Todos'||category===currentFilter;
+
+    const matchesCategory=
+    currentFilter==='Todos'||category===currentFilter;
+
     const matchesSearch=name.includes(search);
-    product.style.display=matchesCategory&&matchesSearch?'':'none';
+
+    product.style.display=
+    matchesCategory&&matchesSearch?'':'none';
   });
 }
 
 function showDetails(name,price,description){
-  const product=[...document.querySelectorAll('.product')].find(p=>p.querySelector('h3').textContent===name);
+  const product=[...document.querySelectorAll('.product')]
+  .find(p=>p.querySelector('h3').textContent===name);
+
+  if(!product)return;
+
   document.getElementById('modalName').textContent=name;
   document.getElementById('modalPrice').textContent=price;
   document.getElementById('modalDescription').textContent=description;
-  document.getElementById('modalImg').src=product.querySelector('img').src;
+  document.getElementById('modalImg').src=
+  product.querySelector('img').src;
+
   document.getElementById('modal').style.display='flex';
 }
 
@@ -212,5 +700,6 @@ function closeModal(){
   document.getElementById('modal').style.display='none';
 }
 </script>
+
 </body>
 </html>
