@@ -430,7 +430,7 @@ async function deleteProduct(id,card){
  if(!adminUser||!confirm("¿Seguro que deseas eliminar este producto?"))return;
  const {error}=await db.from("products").delete().eq("id",id);
  if(error){alert("No se pudo eliminar: "+error.message);return;}
- card.remove();applyFilters();
+ card.remove();applyFilters(); 
 }
 
 async function loadProducts(){
