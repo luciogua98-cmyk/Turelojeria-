@@ -4,421 +4,280 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TU RELOJERÍA | Elegancia y estilo</title>
+<title>TU RELOJERÍA</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;color:#171717;background:#fff}
+
+/* ENCABEZADO */
+header{
+    background:#fff;
+    border-bottom:1px solid #e9e9e9;
+    padding:20px 6% 0;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+.header-top{
+    display:grid;
+    grid-template-columns:auto minmax(300px,650px);
+    justify-content:space-between;
+    align-items:center;
+    gap:35px;
+}
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    letter-spacing:2px;
+    white-space:nowrap;
+}
+.search-box{
+    width:100%;
+    position:relative;
+}
+.search-box input{
+    width:100%;
+    height:52px;
+    padding:0 48px 0 18px;
+    border:1px solid #ccc;
+    font-size:14px;
+    outline:none;
+    background:#fafafa;
+}
+.search-box input:focus{border-color:#171717}
+.search-icon{
+    position:absolute;
+    right:17px;
+    top:16px;
+    font-size:20px;
 }
 
-html {
-    scroll-behavior: smooth;
+/* MENÚ DE CATEGORÍAS */
+nav{
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    gap:38px;
+    min-height:58px;
+    margin-top:12px;
 }
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #fff;
-    color: #171717;
+nav a,.dropbtn{
+    text-decoration:none;
+    color:#171717;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:1px;
+    border:0;
+    background:none;
+    cursor:pointer;
+    font-family:inherit;
 }
-
-header {
-    width: 100%;
-    padding: 20px 6%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    background: #fff;
-    border-bottom: 1px solid #eee;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+nav a:hover,.dropbtn:hover{color:#888}
+.dropdown{position:relative;padding:15px 0}
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:-15px;
+    min-width:160px;
+    background:white;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+    padding:8px 0;
 }
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    white-space: nowrap;
+.dropdown-content a{
+    display:block;
+    padding:13px 18px;
+    font-size:12px;
 }
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-nav a, .dropbtn {
-    color: #171717;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-}
-
-nav a:hover, .dropbtn:hover {
-    color: #999;
-}
-
-.dropdown {
-    position: relative;
-    padding: 12px 0;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: -15px;
-    min-width: 150px;
-    background: white;
-    box-shadow: 0 8px 25px rgba(0,0,0,.12);
-    padding: 10px 0;
-}
-
-.dropdown-content a {
-    display: block;
-    padding: 13px 18px;
-    font-size: 12px;
-}
-
 .dropdown:hover .dropdown-content,
-.dropdown:focus-within .dropdown-content {
-    display: block;
-}
+.dropdown:focus-within .dropdown-content{display:block}
 
-.hero {
-    min-height: 480px;
-    background: linear-gradient(90deg, rgba(0,0,0,.75), rgba(0,0,0,.2)),
+/* PORTADA */
+.hero{
+    min-height:480px;
+    background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.2)),
     url("https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1800&q=85");
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    padding: 60px 10%;
-    color: white;
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:60px 10%;
+    color:white;
+}
+.hero-content{max-width:550px}
+.hero h1{font-size:55px;letter-spacing:4px;margin-bottom:20px}
+.hero p{font-size:16px;line-height:1.7;margin-bottom:30px}
+.hero a{
+    display:inline-block;
+    padding:15px 30px;
+    background:white;
+    color:black;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
 }
 
-.hero-content {
-    max-width: 550px;
+/* SECCIONES */
+section{padding:75px 7%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:29px;letter-spacing:3px;margin-bottom:12px}
+.section-title p{color:#777;font-size:14px}
+.category-links{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:35px;
 }
-
-.hero h1 {
-    font-size: 55px;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
+.category-links button{
+    padding:11px 22px;
+    background:white;
+    border:1px solid #ddd;
+    cursor:pointer;
+    font-size:12px;
 }
-
-.hero p {
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 30px;
-}
-
-.hero a {
-    display: inline-block;
-    padding: 15px 30px;
-    background: white;
-    color: black;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-section {
-    padding: 75px 7%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.section-title h2 {
-    font-size: 29px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-}
-
-.section-title p {
-    color: #777;
-    font-size: 14px;
-}
-
-.search-box {
-    max-width: 550px;
-    margin: 0 auto 35px;
-}
-
-.search-box input {
-    width: 100%;
-    padding: 16px 20px;
-    border: 1px solid #ddd;
-    font-size: 14px;
-    outline: none;
-}
-
-.search-box input:focus {
-    border-color: #222;
-}
-
-.category-links {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 35px;
-}
-
-.category-links button {
-    padding: 11px 22px;
-    background: white;
-    border: 1px solid #ddd;
-    cursor: pointer;
-    font-size: 12px;
-}
-
 .category-links button.active,
-.category-links button:hover {
-    background: #171717;
-    color: white;
-    border-color: #171717;
+.category-links button:hover{
+    background:#171717;
+    color:white;
+    border-color:#171717;
 }
 
-.products {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+/* PRODUCTOS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+}
+.product{
+    background:white;
+    border:1px solid #eee;
+    padding-bottom:20px;
+    transition:.3s;
+}
+.product:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+.product-image{
+    height:270px;
+    position:relative;
+    overflow:hidden;
+    background:#f5f5f5;
+}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-tag{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#171717;
+    color:white;
+    padding:7px 11px;
+    font-size:10px;
+    letter-spacing:1px;
+}
+.product-info{padding:20px 18px 0;text-align:center}
+.product-info h3{font-size:16px;margin-bottom:10px}
+.product-info p{color:#777;font-size:12px;margin-bottom:12px}
+.price{font-size:18px;font-weight:bold;margin-bottom:15px}
+.details-btn{
+    padding:11px 20px;
+    background:#171717;
+    color:white;
+    border:0;
+    cursor:pointer;
+    font-size:11px;
+    letter-spacing:1px;
+}
+.empty{
+    text-align:center;
+    padding:45px 15px;
+    color:#777;
+    border:1px solid #eee;
+    font-size:14px;
+    grid-column:1/-1;
 }
 
-.product {
-    background: #fff;
-    border: 1px solid #eee;
-    padding-bottom: 20px;
-    transition: .3s;
+/* MARCAS Y CONTACTO */
+.brands{background:#f7f7f7;text-align:center}
+.brand-list{
+    display:flex;
+    justify-content:center;
+    gap:55px;
+    flex-wrap:wrap;
+    margin-top:35px;
+}
+.brand-list span{font-size:19px;font-weight:bold;letter-spacing:2px}
+.about{text-align:center;max-width:850px;margin:auto}
+.about p{color:#666;line-height:1.9;font-size:15px}
+.contact{background:#171717;color:white;text-align:center}
+.contact p{color:#ccc;margin-top:15px}
+.contact a{color:white}
+footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12px}
+
+/* VENTANA DE DETALLES */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    z-index:2000;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+.modal-content{
+    background:white;
+    max-width:650px;
+    width:100%;
+    padding:30px;
+    position:relative;
+    text-align:center;
+}
+.modal-content img{
+    width:100%;
+    max-height:300px;
+    object-fit:contain;
+    margin-bottom:20px;
+}
+.close-modal{
+    position:absolute;
+    right:18px;
+    top:12px;
+    font-size:28px;
+    cursor:pointer;
 }
 
-.product:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,.08);
-}
-
-.product-image {
-    height: 270px;
-    position: relative;
-    overflow: hidden;
-    background: #f5f5f5;
-}
-
-.product-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.product-tag {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    background: #171717;
-    color: white;
-    padding: 7px 11px;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.product-info {
-    padding: 20px 18px 0;
-    text-align: center;
-}
-
-.product-info h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
-}
-
-.product-info p {
-    color: #777;
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-.price {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.details-btn {
-    padding: 11px 20px;
-    background: #171717;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-size: 11px;
-    letter-spacing: 1px;
-}
-
-.empty {
-    text-align: center;
-    padding: 45px 15px;
-    color: #777;
-    border: 1px solid #eee;
-    font-size: 14px;
-    grid-column: 1 / -1;
-}
-
-.brands {
-    background: #f7f7f7;
-    text-align: center;
-}
-
-.brand-list {
-    display: flex;
-    justify-content: center;
-    gap: 55px;
-    flex-wrap: wrap;
-    margin-top: 35px;
-}
-
-.brand-list span {
-    font-size: 19px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.about {
-    text-align: center;
-    max-width: 850px;
-    margin: auto;
-}
-
-.about p {
-    color: #666;
-    line-height: 1.9;
-    font-size: 15px;
-}
-
-.contact {
-    background: #171717;
-    color: white;
-    text-align: center;
-}
-
-.contact p {
-    color: #ccc;
-    margin-top: 15px;
-}
-
-.contact a {
-    color: white;
-}
-
-footer {
-    background: #101010;
-    color: #aaa;
-    text-align: center;
-    padding: 25px;
-    font-size: 12px;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.75);
-    z-index: 2000;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-.modal-content {
-    background: white;
-    max-width: 650px;
-    width: 100%;
-    padding: 30px;
-    position: relative;
-    text-align: center;
-}
-
-.modal-content img {
-    width: 100%;
-    max-height: 300px;
-    object-fit: contain;
-    margin-bottom: 20px;
-}
-
-.close-modal {
-    position: absolute;
-    right: 18px;
-    top: 12px;
-    font-size: 28px;
-    cursor: pointer;
-}
-
-.search-empty {
-    display: none;
-}
-
-@media (max-width: 800px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-        padding: 17px 4%;
+/* ADAPTACIÓN A CELULARES */
+@media(max-width:800px){
+    header{padding:16px 4% 0}
+    .header-top{
+        grid-template-columns:1fr;
+        gap:15px;
     }
-
-    nav {
-        gap: 16px;
-        flex-wrap: wrap;
-        justify-content: center;
+    .logo{text-align:center;font-size:23px}
+    .search-box input{height:46px}
+    nav{
+        justify-content:center;
+        gap:20px;
+        flex-wrap:wrap;
+        padding:8px 0;
     }
-
-    nav a, .dropbtn {
-        font-size: 11px;
-    }
-
-    .hero {
-        min-height: 380px;
-    }
-
-    .hero h1 {
-        font-size: 38px;
-    }
-
-    .products {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-
-    .product-image {
-        height: 200px;
-    }
-
-    section {
-        padding: 55px 5%;
-    }
+    nav a,.dropbtn{font-size:11px}
+    .hero{min-height:380px}
+    .hero h1{font-size:38px}
+    .products{grid-template-columns:repeat(2,1fr);gap:15px}
+    .product-image{height:200px}
+    section{padding:55px 5%}
 }
-
-@media (max-width: 480px) {
-    .products {
-        grid-template-columns: 1fr;
-    }
-
-    .product-image {
-        height: 260px;
-    }
-
-    .brand-list {
-        gap: 25px;
-    }
+@media(max-width:480px){
+    .products{grid-template-columns:1fr}
+    .product-image{height:260px}
+    .brand-list{gap:25px}
+    nav{gap:14px}
 }
 </style>
 </head>
@@ -426,7 +285,18 @@ footer {
 <body>
 
 <header>
-    <div class="logo">TU RELOJERÍA</div>
+    <div class="header-top">
+        <div class="logo">TU RELOJERÍA</div>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Buscar marca, modelo o producto..."
+                oninput="searchProducts()">
+            <span class="search-icon">⌕</span>
+        </div>
+    </div>
 
     <nav>
         <a href="#inicio">INICIO</a>
@@ -457,22 +327,9 @@ footer {
     <div class="hero-content">
         <h1>EL TIEMPO ES TUYO</h1>
         <p>Descubre accesorios que representan tu personalidad. Elegancia, estilo y distinción en cada detalle.</p>
-        <a href="#catalogo">EXPLORAR CATÁLOGO</a>
+        <a href="#relojes">EXPLORAR CATÁLOGO</a>
     </div>
 </div>
-
-<section id="catalogo">
-    <div class="section-title">
-        <h2>NUESTRO CATÁLOGO</h2>
-        <p>Encuentra el producto perfecto para tu estilo.</p>
-    </div>
-
-    <div class="search-box">
-        <input type="text" id="searchInput"
-        placeholder="Buscar marca, modelo o producto..."
-        oninput="searchProducts()">
-    </div>
-</section>
 
 <section id="relojes">
     <div class="section-title">
@@ -491,7 +348,7 @@ footer {
         <article class="product" data-type="Relojes" data-category="Hombre" data-name="Classic Black reloj clásico negro">
             <div class="product-image">
                 <span class="product-tag">CLÁSICO</span>
-                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85" alt="Reloj Classic Black">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85" alt="Classic Black">
             </div>
             <div class="product-info">
                 <h3>Classic Black</h3>
@@ -504,7 +361,7 @@ footer {
         <article class="product" data-type="Relojes" data-category="Hombre" data-name="Sport Silver reloj deportivo plateado">
             <div class="product-image">
                 <span class="product-tag">DEPORTIVO</span>
-                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=85" alt="Reloj Sport Silver">
+                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=85" alt="Sport Silver">
             </div>
             <div class="product-info">
                 <h3>Sport Silver</h3>
@@ -517,7 +374,7 @@ footer {
         <article class="product" data-type="Relojes" data-category="Mujer" data-name="Premium Gold reloj dorado elegante">
             <div class="product-image">
                 <span class="product-tag">ELEGANTE</span>
-                <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=85" alt="Reloj Premium Gold">
+                <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=85" alt="Premium Gold">
             </div>
             <div class="product-info">
                 <h3>Premium Gold</h3>
@@ -535,7 +392,6 @@ footer {
         <h2>BOLSOS</h2>
         <p>Accesorios para complementar tu estilo.</p>
     </div>
-
     <div class="products" id="bagProducts">
         <div class="empty">Próximamente encontrarás aquí nuestra colección de bolsos.</div>
     </div>
@@ -563,7 +419,6 @@ footer {
         <h2>MARCAS DESTACADAS</h2>
         <p>Calidad y estilo en marcas reconocidas.</p>
     </div>
-
     <div class="brand-list">
         <span>CASIO</span>
         <span>SEIKO</span>
@@ -611,47 +466,37 @@ footer {
 let activeType = 'Todos';
 let activeGender = 'Todos';
 
-function selectCategory(type, gender, button) {
+function selectCategory(type,gender,button){
     activeType = type;
     activeGender = gender;
 
     document.getElementById('searchInput').value = '';
 
-    document.querySelectorAll('.category-links button').forEach(btn => {
+    document.querySelectorAll('.category-links button').forEach(btn=>{
         btn.classList.remove('active');
     });
 
-    if (button) {
-        button.classList.add('active');
-    }
+    if(button) button.classList.add('active');
 
     applyFilters();
-
-    if (type === 'Relojes') {
-        document.getElementById('relojes').scrollIntoView();
-    } else if (type === 'Bolsos') {
-        document.getElementById('bolsos').scrollIntoView();
-    } else if (type === 'Perfumes') {
-        document.getElementById('perfumes').scrollIntoView();
-    }
 }
 
-function searchProducts() {
+function searchProducts(){
     activeType = 'Todos';
     activeGender = 'Todos';
 
-    document.querySelectorAll('.category-links button').forEach(btn => {
+    document.querySelectorAll('.category-links button').forEach(btn=>{
         btn.classList.remove('active');
     });
 
     applyFilters();
 }
 
-function applyFilters() {
+function applyFilters(){
     const search = document.getElementById('searchInput').value.toLowerCase().trim();
     const products = document.querySelectorAll('.product');
 
-    products.forEach(product => {
+    products.forEach(product=>{
         const type = product.dataset.type;
         const gender = product.dataset.category;
         const name = product.dataset.name.toLowerCase();
@@ -663,50 +508,43 @@ function applyFilters() {
         product.style.display = matchesSearch && matchesType && matchesGender ? '' : 'none';
     });
 
-    document.querySelectorAll('.products').forEach(container => {
-        const visibleProducts = Array.from(container.querySelectorAll('.product'))
-            .filter(product => product.style.display !== 'none');
+    document.querySelectorAll('.products').forEach(container=>{
+        const visible = Array.from(container.querySelectorAll('.product'))
+            .filter(product=>product.style.display !== 'none');
 
         let message = container.querySelector('.search-empty');
 
-        if (search && visibleProducts.length === 0) {
-            if (!message) {
+        if(search && visible.length === 0){
+            if(!message){
                 message = document.createElement('div');
                 message.className = 'empty search-empty';
                 container.appendChild(message);
             }
             message.textContent = 'No encontramos productos con esa búsqueda.';
             message.style.display = 'block';
-        } else if (message) {
+        }else if(message){
             message.remove();
         }
     });
 }
 
-function showDetails(button) {
+function showDetails(button){
     const product = button.closest('.product');
-    const name = product.querySelector('h3').textContent;
-    const price = product.querySelector('.price').textContent;
-    const image = product.querySelector('img').src;
-
-    document.getElementById('modalName').textContent = name;
-    document.getElementById('modalPrice').textContent = price;
-    document.getElementById('modalImage').src = image;
+    document.getElementById('modalName').textContent = product.querySelector('h3').textContent;
+    document.getElementById('modalPrice').textContent = product.querySelector('.price').textContent;
+    document.getElementById('modalImage').src = product.querySelector('img').src;
     document.getElementById('modalDescription').textContent =
         'Descubre este producto de nuestra colección TU RELOJERÍA.';
-
     document.getElementById('productModal').style.display = 'flex';
 }
 
-function closeModal() {
+function closeModal(){
     document.getElementById('productModal').style.display = 'none';
 }
 
-window.onclick = function(event) {
+window.onclick = function(event){
     const modal = document.getElementById('productModal');
-    if (event.target === modal) {
-        closeModal();
-    }
+    if(event.target === modal) closeModal();
 };
 </script>
 
