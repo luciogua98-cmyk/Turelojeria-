@@ -21,11 +21,11 @@ header{
     z-index:1000;
 }
 .header-top{
-    display:grid;
-    grid-template-columns:auto minmax(300px,650px);
+    display:flex;
     justify-content:space-between;
     align-items:center;
     gap:35px;
+    width:100%;
 }
 .logo{
     font-size:27px;
@@ -34,13 +34,15 @@ header{
     white-space:nowrap;
 }
 .search-box{
-    width:100%;
+    display:flex;
     position:relative;
+    width:600px;
+    max-width:65%;
 }
 .search-box input{
     width:100%;
     height:52px;
-    padding:0 48px 0 18px;
+    padding:0 55px 0 18px;
     border:1px solid #ccc;
     font-size:14px;
     outline:none;
@@ -49,12 +51,17 @@ header{
 .search-box input:focus{border-color:#171717}
 .search-icon{
     position:absolute;
-    right:17px;
-    top:16px;
-    font-size:20px;
+    right:0;
+    top:0;
+    height:52px;
+    width:48px;
+    border:0;
+    background:transparent;
+    font-size:24px;
+    cursor:pointer;
 }
 
-/* MENÚ DE CATEGORÍAS */
+/* MENÚ */
 nav{
     display:flex;
     justify-content:flex-start;
@@ -201,7 +208,7 @@ section{padding:75px 7%}
     grid-column:1/-1;
 }
 
-/* MARCAS Y CONTACTO */
+/* MARCAS */
 .brands{background:#f7f7f7;text-align:center}
 .brand-list{
     display:flex;
@@ -211,8 +218,12 @@ section{padding:75px 7%}
     margin-top:35px;
 }
 .brand-list span{font-size:19px;font-weight:bold;letter-spacing:2px}
+
+/* NOSOTROS */
 .about{text-align:center;max-width:850px;margin:auto}
 .about p{color:#666;line-height:1.9;font-size:15px}
+
+/* CONTACTO */
 .contact{background:#171717;color:white;text-align:center}
 .contact p{color:#ccc;margin-top:15px}
 .contact a{color:white}
@@ -251,17 +262,22 @@ footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12
     cursor:pointer;
 }
 
-/* ADAPTACIÓN A CELULARES */
+/* CELULARES */
 @media(max-width:800px){
     header{padding:16px 4% 0}
     .header-top{
-        grid-template-columns:1fr;
+        flex-direction:column;
         gap:15px;
     }
     .logo{text-align:center;font-size:23px}
+    .search-box{
+        width:100%;
+        max-width:100%;
+    }
     .search-box input{height:46px}
+    .search-icon{height:46px}
     nav{
-        justify-content:center;
+        justify-content:flex-start;
         gap:20px;
         flex-wrap:wrap;
         padding:8px 0;
@@ -294,7 +310,7 @@ footer{background:#101010;color:#aaa;text-align:center;padding:25px;font-size:12
                 id="searchInput"
                 placeholder="Buscar marca, modelo o producto..."
                 oninput="searchProducts()">
-            <span class="search-icon">⌕</span>
+            <button class="search-icon" type="button" aria-label="Buscar">⌕</button>
         </div>
     </div>
 
